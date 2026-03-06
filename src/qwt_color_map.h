@@ -14,7 +14,7 @@
 #include <qcolor.h>
 
 class QwtInterval;
-template <typename T> class QVector;
+
 
 /*!
   \brief QwtColorMap is used to map values into colors.

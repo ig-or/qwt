@@ -17,7 +17,7 @@ class QwtColumnSymbol;
 class QwtColumnRect;
 class QColor;
 class QPolygonF;
-template <typename T> class QVector;
+
 
 /*!
   \brief QwtPlotHistogram represents a series of samples, where an interval

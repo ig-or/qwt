@@ -508,7 +508,7 @@ QImage QwtPlotSpectrogram::renderImage(
         else
         {
             futures += QtConcurrent::run(
-                this, &QwtPlotSpectrogram::renderTile,
+                &QwtPlotSpectrogram::renderTile, this,
                 xMap, yMap, tile, &image );
         }
     }

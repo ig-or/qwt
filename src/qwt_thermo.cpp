@@ -236,7 +236,7 @@ void QwtThermo::paintEvent( QPaintEvent *event )
     painter.setClipRegion( event->region() );
 
     QStyleOption opt;
-    opt.init(this);
+    opt.initFrom( this);
     style()->drawPrimitive(QStyle::PE_Widget, &opt, &painter, this);
 
     const QRect tRect = pipeRect();
@@ -878,7 +878,7 @@ QSize QwtThermo::minimumSizeHint() const
 
     // finally add the margins
     int left, right, top, bottom;
-    getContentsMargins( &left, &top, &right, &bottom );
+    { const QMargins _cm = contentsMargins(); left = _cm.left(); top = _cm.top(); right = _cm.right(); bottom = _cm.bottom(); };
     w += left + right;
     h += top + bottom;
 

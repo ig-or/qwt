@@ -18,7 +18,7 @@ class QwtSplinePolynomial;
 class QPainterPath;
 class QLineF;
 class QPolygonF;
-template <typename T> class QVector;
+
 
 /*!
   \brief Base class for all splines

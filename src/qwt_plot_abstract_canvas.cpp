@@ -8,6 +8,7 @@
  *****************************************************************************/
 
 #include "qwt_plot_abstract_canvas.h"
+#include <QPainterPath>
 #include "qwt_plot.h"
 #include "qwt_painter.h"
 #include "qwt_null_paintdevice.h"
@@ -704,7 +705,7 @@ void QwtPlotAbstractCanvas::drawBorder( QPainter *painter )
 #else
         QStyleOptionFrame opt;
 #endif
-        opt.init( w );
+        opt.initFrom( w );
 
         opt.frameShape = QFrame::Shape( int( opt.frameShape ) | frameShape );
 

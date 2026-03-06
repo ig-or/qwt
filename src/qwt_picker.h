@@ -23,8 +23,8 @@ class QMouseEvent;
 class QWheelEvent;
 class QKeyEvent;
 class QPainter;
-class QPen;
-class QFont;
+#include <QPen>
+#include <QFont>
 class QRegion;
 class QPainterPath;
 class QPoint;

@@ -117,7 +117,7 @@ static QPainterPath qwtCanvasClip(
 static inline QFont qwtResolvedFont( const QWidget *widget )
 {
     QFont font = widget->font();
-    font.resolve( QFont::AllPropertiesResolved );
+    font.setResolveMask( 0xFFFFFFFF );
 
     return font;
 }
@@ -309,7 +309,7 @@ void QwtPlotRenderer::renderDocument( QwtPlot *plot,
 
 #if QWT_PDF_WRITER
         QPdfWriter pdfWriter( fileName );
-        pdfWriter.setPageSizeMM( sizeMM );
+        pdfWriter.setPageSize( QPageSize( sizeMM, QPageSize::Millimeter ) );
         pdfWriter.setTitle( title );
         pdfWriter.setPageMargins( QMarginsF() );
         pdfWriter.setResolution( resolution );
@@ -504,7 +504,7 @@ void QwtPlotRenderer::render( QwtPlot *plot,
         // subtract the contents margins
 
         int left, top, right, bottom;
-        plot->getContentsMargins( &left, &top, &right, &bottom );
+        { const QMargins _cm = plot->contentsMargins(); left = _cm.left(); top = _cm.top(); right = _cm.right(); bottom = _cm.bottom(); };
         layoutRect.adjust( left, top, -right, -bottom );
     }
 
@@ -523,7 +523,7 @@ void QwtPlotRenderer::render( QwtPlot *plot,
             if ( scaleWidget )
             {
                 baseLineDists[axisId] = scaleWidget->margin();
-                scaleWidget->setMargin( 0 );
+                scaleWidget->setContentsMargins( 0, 0, 0, 0 );
             }
 
             if ( !plot->axisEnabled( axisId ) )

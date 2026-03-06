@@ -18,7 +18,7 @@ class QRect;
 class QRectF;
 class QPolygon;
 class QPolygonF;
-template <typename T> class QVector;
+
 
 /*!
   \brief Some clipping algorithms

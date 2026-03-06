@@ -203,7 +203,7 @@ void QwtAbstractSlider::mousePressEvent( QMouseEvent *event )
     if ( !d_data->isValid || lowerBound() == upperBound() )
         return;
 
-    d_data->isScrolling = isScrollPosition( event->pos() );
+    d_data->isScrolling = isScrollPosition( event->position().toPoint() );
 
     if ( d_data->isScrolling )
     {
@@ -227,7 +227,7 @@ void QwtAbstractSlider::mouseMoveEvent( QMouseEvent *event )
 
     if ( d_data->isValid && d_data->isScrolling )
     {
-        double value = scrolledTo( event->pos() );
+        double value = scrolledTo( event->position().toPoint() );
         if ( value != d_data->value )
         {
             value = boundedValue( value );
@@ -311,12 +311,12 @@ void QwtAbstractSlider::wheelEvent( QWheelEvent *event )
     {
         // one page regardless of delta
         numSteps = d_data->pageSteps;
-        if ( event->delta() < 0 )
+        if ( event->angleDelta().y() < 0 )
             numSteps = -numSteps;
     }
     else
     {
-        const int numTurns = ( event->delta() / 120 );
+        const int numTurns = ( event->angleDelta().y() / 120 );
         numSteps = numTurns * d_data->singleSteps;
     }
 

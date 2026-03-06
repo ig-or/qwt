@@ -179,7 +179,7 @@ QSize QwtTextLabel::minimumSizeHint() const
     QSizeF sz = d_data->text.textSize( font() );
 
     int left, right, top, bottom;
-    getContentsMargins( &left, &top, &right, &bottom );
+    { const QMargins _cm = contentsMargins(); left = _cm.left(); top = _cm.top(); right = _cm.right(); bottom = _cm.bottom(); };
 
     int mw = left + right + 2 * d_data->margin;
     int mh = top + bottom + 2 * d_data->margin;
@@ -215,7 +215,7 @@ int QwtTextLabel::heightForWidth( int width ) const
         indent = defaultIndent();
 
     int left, right, top, bottom;
-    getContentsMargins( &left, &top, &right, &bottom );
+    { const QMargins _cm = contentsMargins(); left = _cm.left(); top = _cm.top(); right = _cm.right(); bottom = _cm.bottom(); };
 
     width -= left + right - 2 * d_data->margin;
     if ( renderFlags & Qt::AlignLeft || renderFlags & Qt::AlignRight )
@@ -240,7 +240,7 @@ void QwtTextLabel::paintEvent( QPaintEvent *event )
     painter.setClipRegion( event->region() );
 
     QStyleOption opt;
-    opt.init(this);
+    opt.initFrom( this);
     style()->drawPrimitive(QStyle::PE_Widget, &opt, &painter, this);
 
     if ( !contentsRect().contains( event->rect() ) )
@@ -339,7 +339,7 @@ int QwtTextLabel::defaultIndent() const
     else
         fnt = font();
 
-    return QFontMetrics( fnt ).width( 'x' ) / 2;
+    return QFontMetrics( fnt ).horizontalAdvance( 'x' ) / 2;
 }
 
 #if QWT_MOC_INCLUDE

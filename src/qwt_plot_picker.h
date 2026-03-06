@@ -16,7 +16,7 @@
 class QwtPlot;
 class QPointF;
 class QRectF;
-template <typename T> class QVector;
+
 
 /*!
   \brief QwtPlotPicker provides selections on a plot canvas

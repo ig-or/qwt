@@ -8,6 +8,7 @@
  *****************************************************************************/
 
 #include "qwt_painter.h"
+#include <QPainterPath>
 #include "qwt_math.h"
 #include "qwt_clipper.h"
 #include "qwt_color_map.h"
@@ -26,7 +27,8 @@
 #include <qstyleoption.h>
 #include <qpaintengine.h>
 #include <qapplication.h>
-#include <qdesktopwidget.h>
+#include <QScreen>
+#include <QGuiApplication>
 
 #if QT_VERSION < 0x050000
 
@@ -189,11 +191,10 @@ static inline QSize qwtScreenResolution()
     static QSize screenResolution;
     if ( !screenResolution.isValid() )
     {
-        QDesktopWidget *desktop = QApplication::desktop();
-        if ( desktop )
+        if ( const QScreen *screen = QGuiApplication::primaryScreen() )
         {
-            screenResolution.setWidth( desktop->logicalDpiX() );
-            screenResolution.setHeight( desktop->logicalDpiY() );
+            screenResolution.setWidth( qRound( screen->logicalDotsPerInchX() ) );
+            screenResolution.setHeight( qRound( screen->logicalDotsPerInchY() ) );
         }
     }
 
@@ -211,7 +212,7 @@ static inline void qwtUnscaleFont( QPainter *painter )
     if ( pd->logicalDpiX() != screenResolution.width() ||
         pd->logicalDpiY() != screenResolution.height() )
     {
-        QFont pixelFont( painter->font(), QApplication::desktop() );
+        QFont pixelFont( painter->font() );
         pixelFont.setPixelSize( QFontInfo( pixelFont ).pixelSize() );
 
         painter->setFont( pixelFont );
@@ -817,7 +818,7 @@ void QwtPainter::drawFocusRect( QPainter *painter, const QWidget *widget,
     const QRect &rect )
 {
     QStyleOptionFocusRect opt;
-    opt.init( widget );
+    opt.initFrom( widget );
     opt.rect = rect;
     opt.state |= QStyle::State_HasFocus;
     opt.backgroundColor = widget->palette().color( widget->backgroundRole() );
@@ -1006,7 +1007,6 @@ void QwtPainter::drawFrame( QPainter *painter, const QRectF &rect,
 
         else if ( shape == QFrame::WinPanel )
         {
-            painter->setRenderHint( QPainter::NonCosmeticDefaultPen, true );
             qDrawWinPanel ( painter, rect.toRect(), palette,
                 frameStyle & QFrame::Sunken );
         }

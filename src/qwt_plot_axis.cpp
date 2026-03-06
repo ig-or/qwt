@@ -72,7 +72,7 @@ void QwtPlot::initAxesData()
             d.scaleEngine->transformation() );
 
         d.scaleWidget->setFont( fscl );
-        d.scaleWidget->setMargin( 2 );
+        d.scaleWidget->setContentsMargins( 2, 2, 2, 2 );
 
         QwtText text = d.scaleWidget->title();
         text.setFont( fttl );

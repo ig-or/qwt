@@ -634,14 +634,14 @@ QList<QwtLegendData> QwtPlotItem::legendData() const
     label.setRenderFlags( label.renderFlags() & Qt::AlignLeft );
 
     QVariant titleValue;
-    qVariantSetValue( titleValue, label );
+    titleValue = QVariant::fromValue( label );
     data.setValue( QwtLegendData::TitleRole, titleValue );
 
     const QwtGraphic graphic = legendIcon( 0, legendIconSize() );
     if ( !graphic.isNull() )
     {
         QVariant iconValue;
-        qVariantSetValue( iconValue, graphic );
+        iconValue = QVariant::fromValue( graphic );
         data.setValue( QwtLegendData::IconRole, iconValue );
     }
 

@@ -11,9 +11,9 @@
 #define QWT_ABSTRACT_LEGEND_H
 
 #include "qwt_global.h"
+#include "qwt_legend_data.h"
 #include <qframe.h>
 
-class QwtLegendData;
 template <typename T> class QList;
 class QVariant;
 
